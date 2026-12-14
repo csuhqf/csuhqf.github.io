@@ -1,0 +1,10 @@
+{
+  "title": "科研与生活",
+  "description": "学术会议、野外实地考察与日常记录。",
+  "date": "2025-12-01",
+  "location": "中国",
+  "tags": ["科研", "野外", "生活"],
+  "layout": "masonry",
+  "columns": 3,
+  "hidden": false
+}

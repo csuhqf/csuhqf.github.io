@@ -1,48 +1,45 @@
-# Qifeng He's Academic Homepage
+# Qifeng He's Homepage & Blog
 
-Welcome to my personal academic homepage. This website is designed to showcase my research in InSAR and remote sensing, list my academic publications, and share technical insights through a blog. It also features a photography portfolio.
+Personal academic homepage and blog: InSAR, remote sensing, geohazards, and programming notes.
+Live at <https://csuhqf.github.io/>.
 
-## Features
+Built with [Astro](https://astro.build/) and the [Shirone](https://github.com/LyraVoid/Shirone) theme (MIT).
 
-- **Home**: Personal introduction, research interests, and social connection links.
-- **Projects**: Detailed showcase of my research projects and contributions.
-- **Publications**: A comprehensive and up-to-date list of my academic publications.
-- **Blog**: A fully functional markdown-based blog system for sharing knowledge and updates.
-- **Photography**: A gallery section to display my photography work.
-- **Responsive Design**: Fully responsive layout optimized for both desktop and mobile devices.
+## Local development
 
-## Tech Stack
-
-This project is built with modern web technologies:
-
-- [Next.js 15](https://nextjs.org/) - The React Framework for the Web
-- [React](https://react.dev/) - Library for web and native user interfaces
-- [TypeScript](https://www.typescriptlang.org/) - Typed JavaScript
-- [CSS Modules](https://github.com/css-modules/css-modules) - Scoped CSS for modular styling
-- [Lucide React](https://lucide.dev/) - Beautiful & consistent icons
-
-## Getting Started
-
-First, run the development server:
+Requires Node.js >= 26.13 and pnpm 11 (`corepack enable`).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev        # http://localhost:4321
+pnpm build      # output in dist/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Where things live
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| What | Where |
+| --- | --- |
+| Blog posts (one folder per post, images alongside `index.md`) | `src/content/posts/` |
+| About page (bio, education, publications, awards) | `src/content/spec/about.md` |
+| Projects | `src/data/projects.ts` |
+| Photo albums (`info.json` + `cover.jpg` + photos) | `public/images/albums/` |
+| Site title, banner, language, theme color | `src/config/siteConfig.ts` |
+| Avatar, bio, social links | `src/config/profileConfig.ts` |
+| Navigation | `src/config/navBarConfig.ts` |
+| Comments (giscus) | `src/config/commentConfig.ts` |
+
+New post: `pnpm new-post <slug>` then edit `src/content/posts/<slug>.md`. Minimal front matter:
+
+```yaml
+---
+title: Post title
+published: 2026-01-01
+description: One-line summary.
+tags: [InSAR]
+category: GNSS
+---
+```
 
 ## Deployment
 
-This site is configured for deployment on [GitHub Pages](https://pages.github.com/).
-
-## License
-
-This project is licensed under the MIT License.
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/` to GitHub Pages.
